@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" fill="none" stroke="#ffffff" stroke-opacity=".09" stroke-width="1">
+  <!-- Abstract motif: arched colonnade (academic heritage) above a circuit grid (Silicon Valley) -->
+  <g>
+    <path d="M60 220 V140 a40 40 0 0 1 80 0 V220"/><path d="M160 220 V140 a40 40 0 0 1 80 0 V220"/>
+    <path d="M260 220 V140 a40 40 0 0 1 80 0 V220"/><path d="M360 220 V140 a40 40 0 0 1 80 0 V220"/>
+    <path d="M460 220 V140 a40 40 0 0 1 80 0 V220"/>
+    <path d="M40 220 H580"/><path d="M40 228 H580"/>
+    <path d="M30 96 L310 40 L590 96 Z"/>
+  </g>
+  <g>
+    <path d="M40 270 H200 L230 300 H360 L390 270 H580"/>
+    <path d="M40 320 H120 L150 350 H300 M340 350 H470 L500 320 H580"/>
+    <path d="M40 400 H260 L290 430 H580"/>
+    <path d="M200 270 V250 M390 270 V250 M120 320 V300 M500 320 V300 M260 400 V380"/>
+    <circle cx="200" cy="246" r="4"/><circle cx="390" cy="246" r="4"/><circle cx="120" cy="296" r="4"/>
+    <circle cx="500" cy="296" r="4"/><circle cx="260" cy="376" r="4"/><circle cx="320" cy="350" r="4"/>
+  </g>
+</svg>

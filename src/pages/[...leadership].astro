@@ -1,0 +1,9 @@
+---
+// The Leadership page is generated only after real board data is added to content/board/.
+import View from '../views/Leadership.astro';
+import { showLeadership } from '../lib/content';
+export function getStaticPaths() {
+  return showLeadership ? [{ params: { leadership: 'leadership' } }] : [];
+}
+---
+<View lang="en" />

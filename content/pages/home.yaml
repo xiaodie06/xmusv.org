@@ -1,0 +1,34 @@
+# 首页文字 / Home page copy
+intro:
+  heading:
+    en: "An alumni community rooted in Xiamen, growing in Silicon Valley"
+    zh: "根植厦大，扎根硅谷的校友社区"
+  body:
+    en: |
+      Xiamen University Alumni Association of Silicon Valley brings together alumni of Xiamen University who live and work in the San Francisco Bay Area. As a nonprofit organization, we create opportunities for alumni to stay connected, learn from one another, and contribute to the wider community through educational programs, networking events, and volunteer activities.
+    zh: |
+      厦门大学硅谷校友会联结在美国旧金山湾区生活和工作的厦门大学校友。作为非营利组织，我们通过教育讲座、交流活动和志愿服务，帮助校友保持联系、相互学习，并共同回馈社区。
+
+mission_pillars:
+  - title: { en: "Lifelong Connections", zh: "终身校友情谊" }
+    text:
+      en: "Fostering lasting relationships among Xiamen University alumni across generations, disciplines, and industries."
+      zh: "促进不同届别、学科与行业的厦大校友之间建立长久的联系。"
+  - title: { en: "Education & Professional Growth", zh: "教育与职业发展" }
+    text:
+      en: "Promoting educational and professional development through lectures, knowledge sharing, and mentoring."
+      zh: "通过讲座、知识分享与经验交流，推动校友的学习与职业发展。"
+  - title: { en: "Cultural Exchange", zh: "文化交流" }
+    text:
+      en: "Facilitating cultural exchange between alumni communities and the diverse communities of the Bay Area."
+      zh: "促进校友群体与湾区多元社区之间的文化交流。"
+  - title: { en: "Community Engagement", zh: "社区参与" }
+    text:
+      en: "Supporting community engagement through volunteer activities and service to the local community."
+      zh: "通过志愿活动与社区服务，积极参与和回馈当地社区。"
+
+qunxian:
+  heading: { en: "Qunxian Forum", zh: "群贤会" }
+  body:
+    en: "The Qunxian Forum is the association's lecture series for knowledge sharing and education, inviting alumni and guests to speak on science, technology, and ideas that matter."
+    zh: "群贤会是校友会的系列知识分享与教育讲座，邀请校友与嘉宾分享科学、技术与思想领域的见解。"

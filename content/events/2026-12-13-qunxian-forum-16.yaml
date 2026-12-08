@@ -1,0 +1,62 @@
+# =====================================================================
+# 活动文件 / Event file
+# 文件名即网址：/events/2026-12-13-qunxian-forum-16/
+# File name becomes the URL. Use: YYYY-MM-DD-short-english-name.yaml
+# 模板见 content/events/_TEMPLATE.yaml
+# =====================================================================
+
+date: 2026-12-13                 # 活动日期 YYYY-MM-DD
+time: "7:00–9:00 PM"             # 显示用时间 / displayed time
+timezone:
+  en: "Pacific Time"
+  zh: "美国太平洋时间"
+type: lecture                    # lecture | networking | social | volunteer | cultural | other
+series: qunxian                  # 群贤会请填 qunxian；其他活动留空 ""
+series_number: 16                # 群贤会第几讲
+
+title:
+  en: "AI4S — AI for Science"
+  zh: "AI4S — AI for Science"
+
+format: online                   # online | in-person | hybrid
+location:
+  en: "Online via Zoom"
+  zh: "线上（Zoom）"
+
+speakers:
+  - name: { en: "", zh: "倪锋" }   # 英文姓名待提供 / English name to be provided
+    title: { en: "", zh: "" }
+    bio: { en: "", zh: "" }
+    photo: ""
+  - name: { en: "", zh: "谭宏东" }
+    title: { en: "", zh: "" }
+    bio: { en: "", zh: "" }
+    photo: ""
+
+moderators:
+  - name: { en: "", zh: "王亚男" }
+
+summary:
+  en: "The 16th Qunxian Forum lecture explores AI for Science (AI4S) — how artificial intelligence is changing the way scientific research is done."
+  zh: "群贤会第十六讲聚焦 AI for Science（AI4S），探讨人工智能如何改变科学研究的方式。"
+
+description:
+  en: |
+    Artificial intelligence is opening new paths for scientific discovery — from modeling complex systems to accelerating experiments and analyzing data at unprecedented scale. In this session of the Qunxian Forum, our speakers will share their perspectives on AI for Science (AI4S), followed by an open discussion with the audience.
+
+    The lecture is held online via Zoom and is open to Xiamen University alumni and friends.
+  zh: |
+    人工智能正在为科学发现开辟新的道路——从复杂系统建模，到加速实验，再到超大规模的数据分析。本期群贤会将邀请主讲嘉宾分享他们对 AI for Science（AI4S）的观察与思考，并与观众进行交流讨论。
+
+    本次讲座通过 Zoom 在线举行，欢迎厦门大学校友及朋友参加。
+
+poster: ""                       # 海报路径，例如 /images/events/2026-12-13-qunxian-forum-16/poster.jpg
+photos: []                       # 活动照片（仅限真实活动照片）/ real event photos only
+  # - src: /images/events/2026-12-13-qunxian-forum-16/photo-1.jpg
+  #   caption: { en: "", zh: "" }
+
+registration:
+  url: ""                        # Eventbrite / Google Forms / Zoom 报名链接
+  platform: ""                   # 例如 / e.g. "Zoom", "Eventbrite", "Google Forms"
+
+published: true                  # false = 暂不在网站显示 / hide from site

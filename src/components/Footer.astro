@@ -1,0 +1,59 @@
+---
+import Mark from './Mark.astro';
+import { site, showLeadership } from '../lib/content';
+import { lp, u, t, type Lang } from '../lib/i18n';
+const { lang } = Astro.props as { lang: Lang };
+const year = new Date().getFullYear();
+const links = [
+  ['/about/', 'nav_about'],
+  ...(showLeadership ? [['/leadership/', 'nav_leadership']] : []),
+  ['/events/', 'nav_events'],
+  ['/qunxian-forum/', 'nav_qunxian'],
+  ['/join/', 'nav_join'],
+  ['/contact/', 'nav_contact'],
+];
+const ns = site.nonprofit || {};
+---
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-org">
+      <div class="footer-brand"><Mark size={48} /></div>
+      <p class="footer-legal">{site.legal_name}</p>
+      <p class="footer-zh" lang="zh-CN">{site.name_zh}</p>
+      <p class="footer-note">{t(ns.statement, lang)}{ns.tax_exempt_status ? ` (${ns.tax_exempt_status})` : ''}</p>
+      <p class="footer-note">{site.region[lang]}</p>
+    </div>
+    <div>
+      <h2 class="footer-h">{u('quick_links', lang)}</h2>
+      <ul class="footer-links">
+        {links.map(([href, key]) => <li><a href={lp(href, lang)}>{u(key, lang)}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-h">{u('contact_heading', lang)}</h2>
+      <ul class="footer-links">
+        <li><a href={site.url}>{site.domain}</a></li>
+        {site.contact?.email && <li><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></li>}
+        {(site.social || []).filter((s: any) => s.url).map((s: any) => <li><a href={s.url} rel="noopener">{t(s.label, lang)}</a></li>)}
+        <li><a href={lp('/contact/', lang)}>{u('contact_cta', lang)}</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="wrap">© {year} {site.legal_name}. {u('rights', lang)}</div>
+  </div>
+</footer>
+<style>
+  .site-footer { background: var(--navy-900); color: rgba(255,255,255,.78); font-size: .93rem; }
+  .footer-grid { display: grid; gap: 2.5rem; grid-template-columns: 1fr; padding-top: 3.5rem; padding-bottom: 3rem; }
+  @media (min-width: 820px) { .footer-grid { grid-template-columns: 2fr 1fr 1fr; } }
+  .footer-brand { margin-bottom: 1.1rem; }
+  .footer-legal { font-family: var(--serif); color: #fff; font-size: 1.12rem; font-weight: 600; letter-spacing: .03em; margin: 0 0 .25rem; }
+  .footer-zh { color: var(--gold-soft); letter-spacing: .14em; margin: 0 0 1rem; }
+  .footer-note { margin: 0 0 .35rem; }
+  .footer-h { font-family: var(--sans); font-size: .76rem; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-soft); margin: .4rem 0 1rem; font-weight: 600; }
+  .footer-links { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+  .footer-links a { color: rgba(255,255,255,.88); text-decoration: none; word-break: break-word; }
+  .footer-links a:hover { color: #fff; text-decoration: underline; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,.12); padding: 1.2rem 0; font-size: .82rem; color: rgba(255,255,255,.6); }
+</style>

@@ -1,0 +1,70 @@
+# =====================================================================
+# 网站基本信息 / Site-wide settings
+# 修改后提交即可自动重新发布。请勿填写任何密码或私人信息。
+# Edit and commit; the site rebuilds automatically. Never put passwords here.
+# 留空 ("") 的字段不会在网站上显示。Empty ("") fields are hidden on the site.
+# =====================================================================
+
+# 法定英文名称（请勿随意修改）/ Legal English name (do not change casually)
+legal_name: "XIAMEN UNIVERSITY ALUMNI ASSOCIATION OF SILICON VALLEY"
+name_en: "Xiamen University Alumni Association of Silicon Valley"
+name_zh: "厦门大学硅谷校友会"
+
+domain: "xmusv.org"
+url: "https://xmusv.org"
+
+slogan:
+  en: "Connecting Alumni. Sharing Knowledge. Building Community."
+  zh: "联结校友 · 分享知识 · 共建社区"
+
+region:
+  en: "San Francisco Bay Area, California, USA"
+  zh: "美国加利福尼亚州旧金山湾区"
+
+# 非营利组织身份 / Nonprofit status
+nonprofit:
+  statement:
+    en: "Xiamen University Alumni Association of Silicon Valley is a nonprofit organization registered in the United States."
+    zh: "厦门大学硅谷校友会是在美国注册的非营利组织。"
+  # 以下信息经理事会确认后再填写 / Fill in only after confirmation by the board
+  state_of_incorporation: ""      # 例如 / e.g. "California"
+  tax_exempt_status: ""           # 例如 / e.g. "501(c)(3)" — 仅在 IRS 确认后填写
+  ein: ""                         # 可选 / optional. 留空则不显示
+
+# 联系方式 / Contact
+# 只填写目前可以正常收信、且经确认可以公开的邮箱。
+# Only a mailbox that currently receives mail and is approved for public listing.
+contact:
+  email: ""
+  mailing_address:
+    en: ""
+    zh: ""
+
+# 社交媒体（经确认后填写）/ Social media (confirmed only)
+# 示例 / example:
+#   - label: { en: "LinkedIn", zh: "领英" }
+#     url: "https://www.linkedin.com/company/xxxx"
+#   - label: { en: "WeChat Official Account: xxxx", zh: "微信公众号：xxxx" }
+#     url: ""          # 无链接时只显示文字 / text only when no url
+social: []
+
+# 报名/加入表单（Google Forms、Microsoft Forms、Eventbrite 等外部链接）
+join:
+  membership_form_url: ""
+  volunteer_form_url: ""
+
+# 图片 / Images — 放入 public/images/site/ 后填写路径，例如 "/images/site/logo.png"
+images:
+  logo: ""            # 校友会正式 Logo（建议 SVG 或透明背景 PNG）
+  hero: ""            # 首页主视觉照片（横向，建议 ≥ 2000px 宽）
+  hero_credit:        # 照片说明/版权 / photo caption & credit
+    en: ""
+    zh: ""
+  campus: ""          # 厦门大学校园照片（关于我们页面）
+  campus_caption:
+    en: ""
+    zh: ""
+  bay_area: ""        # 硅谷/湾区风景照片
+  bay_area_caption:
+    en: ""
+    zh: ""

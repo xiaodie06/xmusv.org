@@ -1,0 +1,133 @@
+---
+import Base from '../layouts/Base.astro';
+import EventRow from '../components/EventRow.astro';
+import { site, pages, events, upcomingEvents, pastEvents, qunxianEvents, formatDate, personName } from '../lib/content';
+import { lp, t, u, zhNumber, type Lang } from '../lib/i18n';
+const { lang } = Astro.props as { lang: Lang };
+const home = pages.home;
+const nextLecture = qunxianEvents.find((e) => e.upcoming) ?? qunxianEvents[0];
+const latest = [...upcomingEvents, ...pastEvents].slice(0, 3);
+const desc = lang === 'en'
+  ? `${site.name_en} (${site.name_zh}) is a U.S. registered nonprofit organization connecting Xiamen University alumni in the San Francisco Bay Area through educational programs, networking events, and volunteer activities.`
+  : `${site.name_zh}（${site.name_en}）是美国注册的非营利组织，通过教育讲座、交流活动与志愿服务联结旧金山湾区的厦门大学校友。`;
+const heroImg = site.images?.hero;
+---
+<Base lang={lang} description={desc}>
+  <section class={`hero ${heroImg ? 'hero--photo' : ''}`} style={heroImg ? `--hero-img:url('${heroImg}')` : undefined}>
+    <div class="wrap hero__inner">
+      <span class="eyebrow hero__eyebrow">{lang === 'en' ? site.name_zh : 'Xiamen University Alumni Association of Silicon Valley'}</span>
+      <h1>{lang === 'en' ? site.name_en : site.name_zh}</h1>
+      <p class="hero__slogan">{t(site.slogan, lang)}</p>
+      {lang === 'zh' && <p class="hero__sub" lang="en">{site.slogan.en}</p>}
+      <p class="hero__legal">{site.legal_name}<br />{t(site.nonprofit.statement, lang)}</p>
+      <div class="btn-row">
+        <a class="btn" href={lp('/events/', lang)}>{u('hero_cta_events', lang)}</a>
+        <a class="btn btn--light" href={lp('/join/', lang)}>{u('hero_cta_join', lang)}</a>
+      </div>
+    </div>
+    {heroImg && t(site.images.hero_credit, lang) && <p class="hero__credit wrap">{t(site.images.hero_credit, lang)}</p>}
+  </section>
+
+  <section class="section">
+    <div class="wrap cols cols--intro">
+      <div>
+        <span class="eyebrow">{u('about_heading', lang)}</span>
+        <h2>{t(home.intro.heading, lang)}</h2>
+        <hr class="rule" />
+      </div>
+      <div class="prose">
+        <p class="lead">{t(home.intro.body, lang)}</p>
+        <p><a class="link-arrow" href={lp('/about/', lang)}>{u('learn_more', lang)}</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap">
+      <span class="eyebrow">{u('mission_heading', lang)}</span>
+      <h2 class="mission-title">{t(site.slogan, lang)}</h2>
+      <div class="pillars pillars--4" style="margin-top:2.5rem">
+        {home.mission_pillars.map((p: any, i: number) => (
+          <div class="pillar">
+            <span class="pillar__num">0{i + 1}</span>
+            <h3>{t(p.title, lang)}</h3>
+            <p>{t(p.text, lang)}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {nextLecture && (
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">{t(home.qunxian.heading, lang)}</span>
+            <h2>{lang === 'en' ? 'Qunxian Forum Lecture Series' : '群贤会系列讲座'}</h2>
+          </div>
+          <a class="link-arrow" href={lp('/qunxian-forum/', lang)}>{u('qunxian_explore', lang)}</a>
+        </div>
+        <p class="lead" style="max-width:50rem">{t(home.qunxian.body, lang)}</p>
+        <article class="feature" style="margin-top:2rem">
+          <div class="feature__main">
+            <span class="tag">{nextLecture.upcoming ? u('qunxian_next', lang) : ''} · {lang === 'en' ? `Lecture ${nextLecture.seriesNumber}` : `第${zhNumber(nextLecture.seriesNumber ?? 0)}讲`}</span>
+            <h3><a href={lp(`/events/${nextLecture.slug}/`, lang)} style="text-decoration:none;color:inherit">{t(nextLecture.title, lang)}</a></h3>
+            <p>{t(nextLecture.summary, lang)}</p>
+            <a class="btn btn--ghost" href={lp(`/events/${nextLecture.slug}/`, lang)}>{u('details', lang)}</a>
+          </div>
+          <div class="feature__side">
+            <dl>
+              <div><dt>{u('date', lang)}</dt><dd>{formatDate(nextLecture.date, lang, { weekday: true })}</dd></div>
+              {nextLecture.time && <div><dt>{u('time', lang)}</dt><dd>{nextLecture.time} {t(nextLecture.timezone, lang)}</dd></div>}
+              {nextLecture.location && <div><dt>{u('format', lang)}</dt><dd>{t(nextLecture.location, lang)}</dd></div>}
+              {nextLecture.speakers.length > 0 && <div><dt>{u('speakers', lang)}</dt><dd>{nextLecture.speakers.map((s) => personName(s, lang)).join(lang === 'en' ? ', ' : '、')}</dd></div>}
+              {nextLecture.moderators.length > 0 && <div><dt>{u('moderator', lang)}</dt><dd>{nextLecture.moderators.map((s) => personName(s, lang)).join(', ')}</dd></div>}
+            </dl>
+          </div>
+        </article>
+      </div>
+    </section>
+  )}
+
+  {latest.length > 0 && (
+    <section class="section section--warm">
+      <div class="wrap">
+        <div class="section-head">
+          <div><span class="eyebrow">{u('nav_events', lang)}</span><h2>{u('latest_events', lang)}</h2></div>
+          <a class="link-arrow" href={lp('/events/', lang)}>{u('all_events', lang)}</a>
+        </div>
+        <ul class="event-list">{latest.map((ev) => <EventRow ev={ev} lang={lang} />)}</ul>
+      </div>
+    </section>
+  )}
+
+  <section class="cta-split">
+    <div class="cta-a">
+      <h2>{u('join_heading', lang)}</h2>
+      <p>{u('join_text', lang)}</p>
+      <a class="btn btn--light" href={lp('/join/', lang)}>{u('join_cta', lang)}</a>
+    </div>
+    <div class="cta-b">
+      <h2>{u('contact_heading', lang)}</h2>
+      <p>{u('contact_text', lang)}</p>
+      <a class="btn btn--light" href={lp('/contact/', lang)}>{u('contact_cta', lang)}</a>
+    </div>
+  </section>
+</Base>
+<style>
+  .hero { position: relative; background: var(--navy); color: #fff; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: url('/images/pattern.svg') right -40px center / min(780px, 90vw) auto no-repeat; opacity: .9; }
+  .hero--photo { background: var(--navy) var(--hero-img) center / cover no-repeat; }
+  .hero--photo::before { background: linear-gradient(90deg, rgba(12,39,66,.92) 0%, rgba(12,39,66,.78) 55%, rgba(12,39,66,.45) 100%); opacity: 1; }
+  .hero__inner { position: relative; padding-top: clamp(4rem, 9vw, 7rem); padding-bottom: clamp(4rem, 9vw, 7rem); }
+  .hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: linear-gradient(90deg, var(--crimson) 0 33%, var(--gold) 33% 66%, var(--navy-700) 66%); }
+  .hero__eyebrow { color: var(--gold-soft); letter-spacing: .22em; }
+  .hero h1 { color: #fff; max-width: 15em; font-size: clamp(2.1rem, 5vw, 3.6rem); margin-bottom: 1.25rem; }
+  .hero__slogan { font-family: var(--serif); font-size: clamp(1.2rem, 2.3vw, 1.6rem); font-style: italic; color: #fff; margin-bottom: .4rem; max-width: 36em; }
+  :global(html[lang='zh-CN']) .hero__slogan { font-style: normal; letter-spacing: .12em; }
+  .hero__sub { color: rgba(255,255,255,.72); font-family: var(--serif); font-style: italic; margin-bottom: 0; }
+  .hero__legal { font-size: .82rem; letter-spacing: .08em; color: rgba(255,255,255,.7); margin: 1.75rem 0 2.25rem; border-left: 2px solid var(--gold); padding-left: 1rem; }
+  .hero__credit { position: relative; font-size: .75rem; color: rgba(255,255,255,.6); text-align: right; margin: 0; padding-bottom: 1rem; }
+  .mission-title { max-width: 22em; }
+</style>

@@ -1,0 +1,51 @@
+# =====================================================================
+# 活动模板 / Event template
+# 1. 复制本文件，改名为 YYYY-MM-DD-short-english-name.yaml（不要以 _ 开头）
+#    Copy this file and rename it (must NOT start with "_").
+# 2. 填写内容；留空 "" 的字段不会显示。Empty fields are hidden.
+# 3. 图片放在 public/images/events/<文件名>/ 目录下。
+# 以 _ 开头的文件不会出现在网站上。Files starting with "_" are ignored.
+# =====================================================================
+
+date: 2027-01-01                 # 开始日期 / start date (YYYY-MM-DD)
+end_date: ""                     # 多日活动的结束日期，可留空 / optional
+time: "2:00–5:00 PM"
+timezone: { en: "Pacific Time", zh: "美国太平洋时间" }
+type: networking                 # lecture | networking | social | volunteer | cultural | other
+series: ""                       # 群贤会填写 qunxian
+series_number: ""                # 群贤会第几讲（数字）
+
+title:
+  en: "Event title in English"
+  zh: "中文活动名称"
+
+format: in-person                # online | in-person | hybrid
+location:
+  en: "Venue name, City, CA"
+  zh: "场地名称，城市，加州"
+
+speakers: []
+  # - name: { en: "Full Name", zh: "中文名" }
+  #   title: { en: "Role, Organization", zh: "职务，单位" }
+  #   bio: { en: "Short bio", zh: "简介" }
+  #   photo: "/images/events/<file-name>/speaker-1.jpg"
+moderators: []
+  # - name: { en: "Full Name", zh: "中文名" }
+
+summary:
+  en: "One or two sentences shown in event lists."
+  zh: "在活动列表中显示的一两句话简介。"
+
+description:
+  en: |
+    Full description. Markdown is supported: **bold**, *italic*, [links](https://example.org), lists.
+  zh: |
+    详细介绍，支持 Markdown 格式。
+
+poster: ""
+photos: []
+registration:
+  url: ""
+  platform: ""
+
+published: true

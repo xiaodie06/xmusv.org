@@ -1,0 +1,8 @@
+---
+import View from '../../views/Leadership.astro';
+import { showLeadership } from '../../lib/content';
+export function getStaticPaths() {
+  return showLeadership ? [{ params: { leadership: 'leadership' } }] : [];
+}
+---
+<View lang="zh" />

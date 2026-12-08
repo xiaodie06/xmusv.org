@@ -1,0 +1,56 @@
+# 关于我们 / About Us page copy
+
+overview:
+  en: |
+    Xiamen University Alumni Association of Silicon Valley is a community of Xiamen University alumni in the San Francisco Bay Area. Our members work across technology, science, engineering, finance, education, medicine, and many other fields. The association serves as a bridge that keeps alumni connected with one another, with their alma mater's traditions, and with the local community they call home.
+  zh: |
+    厦门大学硅谷校友会是旧金山湾区厦门大学校友的社区。校友们活跃在科技、科研、工程、金融、教育、医疗等众多领域。校友会是一座桥梁：联结校友彼此、传承母校精神，并融入和服务我们所在的当地社区。
+
+mission:
+  en: |
+    Xiamen University Alumni Association of Silicon Valley is a nonprofit organization dedicated to connecting Xiamen University alumni in the San Francisco Bay Area. Our mission is to foster lifelong alumni relationships, promote educational and professional development, facilitate cultural exchange, and support community engagement through educational programs, networking events, and volunteer activities.
+  zh: |
+    厦门大学硅谷校友会是一个致力于联结旧金山湾区厦门大学校友的非营利组织。我们的使命是：通过教育项目、交流活动和志愿服务，促进校友之间的终身联系，推动教育与职业发展，促进文化交流，并支持社区参与。
+
+functions:
+  - title: { en: "Educational Programs", zh: "教育项目" }
+    text:
+      en: "Organizing the Qunxian Forum lecture series and other talks that share knowledge in science, technology, and the humanities."
+      zh: "举办群贤会系列讲座及其他分享活动，传播科学、技术与人文知识。"
+  - title: { en: "Networking Events", zh: "校友交流" }
+    text:
+      en: "Hosting gatherings that help alumni meet, exchange ideas, and support each other's personal and professional growth."
+      zh: "组织校友聚会与交流活动，帮助校友相识相知、交流思想、互助成长。"
+  - title: { en: "Welcoming New Alumni", zh: "服务新到湾区校友" }
+    text:
+      en: "Helping alumni who are new to the Bay Area connect with the local alumni community."
+      zh: "帮助初到湾区的校友融入本地校友社区。"
+  - title: { en: "Volunteer & Community Service", zh: "志愿与社区服务" }
+    text:
+      en: "Coordinating volunteer activities and contributing to the local community."
+      zh: "组织志愿活动，服务与回馈当地社区。"
+  - title: { en: "Cultural Exchange", zh: "文化交流" }
+    text:
+      en: "Celebrating shared heritage and promoting understanding between cultures."
+      zh: "传承共同的文化，促进不同文化之间的理解与交流。"
+
+# 厦门大学简介（公开、可核实的信息）/ About Xiamen University (public, verifiable facts)
+university:
+  en: |
+    Xiamen University (厦门大学) was founded in 1921 by the patriotic overseas Chinese leader Tan Kah Kee (陈嘉庚) in Xiamen, Fujian, China. Its motto, *"Pursue Excellence, Strive for Perfection"* (自强不息，止于至善), continues to inspire alumni around the world.
+  zh: |
+    厦门大学由著名爱国华侨领袖陈嘉庚先生于 1921 年创办，位于中国福建省厦门市。校训“自强不息，止于至善”激励着遍布全球的厦大校友。
+
+# 与厦门大学及全球校友网络的联系（仅填写经确认的信息；留空则不显示）
+# Relationship with Xiamen University and the global alumni network.
+# Confirmed information only. Leave empty to hide this section.
+network:
+  en: ""
+  zh: ""
+
+# 组织发展历史（仅填写经确认的信息；留空则不显示）
+# History — confirmed facts only. Leave empty ([]) to hide this section.
+# 示例 / example:
+#   - year: "20XX"
+#     text: { en: "The association was founded ...", zh: "校友会成立……" }
+history: []

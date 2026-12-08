@@ -1,0 +1,26 @@
+---
+import { dateParts, formatDate, type EventItem } from '../lib/content';
+import { lp, t, u, zhNumber, type Lang } from '../lib/i18n';
+const { ev, lang, showCta = true } = Astro.props as { ev: EventItem; lang: Lang; showCta?: boolean };
+const p = dateParts(ev.date, lang);
+const href = lp(`/events/${ev.slug}/`, lang);
+const seriesLabel = ev.series === 'qunxian'
+  ? (lang === 'en' ? `Qunxian Forum · Lecture ${ev.seriesNumber ?? ''}` : `群贤会 · 第${ev.seriesNumber ? zhNumber(ev.seriesNumber) : ''}讲`)
+  : u(`type_${ev.type}`, lang);
+---
+<li class="event-row" data-type={ev.type} data-series={ev.series}>
+  <div class="datebox" aria-hidden="true">
+    <span class="datebox__m">{p.month}</span><span class="datebox__d">{p.day}</span><span class="datebox__y">{p.year}</span>
+  </div>
+  <div>
+    <span class={`tag ${ev.series === 'qunxian' ? '' : 'tag--gold'}`}>{seriesLabel}</span>
+    <h3><a href={href}>{t(ev.title, lang)}</a></h3>
+    <ul class="meta">
+      <li>{formatDate(ev.date, lang, { weekday: true })}{ev.endDate ? ` – ${formatDate(ev.endDate, lang)}` : ''}</li>
+      {ev.time && <li>{ev.time}{ev.timezone ? ` ${t(ev.timezone, lang)}` : ''}</li>}
+      {ev.location && <li>{t(ev.location, lang)}</li>}
+    </ul>
+    {ev.summary && <p>{t(ev.summary, lang)}</p>}
+  </div>
+  {showCta && <div class="event-row__cta"><a class="link-arrow" href={href}>{u('details', lang)}</a></div>}
+</li>

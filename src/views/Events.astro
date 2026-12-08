@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import EventRow from '../components/EventRow.astro';
+import { site, upcomingEvents, pastEvents } from '../lib/content';
+import { u, type Lang } from '../lib/i18n';
+const { lang } = Astro.props as { lang: Lang };
+const years = [...new Set(pastEvents.map((e) => e.year))];
+const pastTypes = [...new Set(pastEvents.map((e) => (e.series === 'qunxian' ? 'qunxian' : e.type)))];
+const desc = lang === 'en'
+  ? `Upcoming and past events of ${site.name_en}: lectures, the Qunxian Forum, networking gatherings, and volunteer activities in the San Francisco Bay Area.`
+  : `${site.name_zh}近期及往期活动：群贤会讲座、校友交流、联谊与志愿活动。`;
+---
+<Base lang={lang} title={u('events_title', lang)} description={desc}>
+  <PageHero title={u('events_title', lang)} lead={u('events_lead', lang)} />
+  <section class="section" id="upcoming">
+    <div class="wrap">
+      <h2>{u('upcoming', lang)}</h2>
+      {upcomingEvents.length > 0 ? (
+        <ul class="event-list" style="margin-top:1.5rem">{upcomingEvents.map((ev) => <EventRow ev={ev} lang={lang} />)}</ul>
+      ) : (
+        <p class="muted">{u('no_upcoming', lang)}</p>
+      )}
+    </div>
+  </section>
+  {pastEvents.length > 0 && (
+    <section class="section section--alt" id="past">
+      <div class="wrap">
+        <h2>{u('past', lang)}</h2>
+        {pastTypes.length > 1 && (
+          <ul class="filters" aria-label="Filter">
+            <li><button type="button" data-filter="all" aria-pressed="true">{u('filter_all', lang)}</button></li>
+            {pastTypes.map((ty) => <li><button type="button" data-filter={ty} aria-pressed="false">{ty === 'qunxian' ? u('qunxian_label', lang) : u(`type_${ty}`, lang)}</button></li>)}
+          </ul>
+        )}
+        {years.map((y) => (
+          <div class="year-group">
+            <h3 class="year-head">{lang === 'en' ? y : `${y} 年`}</h3>
+            <ul class="event-list">{pastEvents.filter((e) => e.year === y).map((ev) => <EventRow ev={ev} lang={lang} />)}</ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+</Base>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.filters button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.filter!;
+      document.querySelectorAll('.filters button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      document.querySelectorAll<HTMLElement>('#past .event-row').forEach((row) => {
+        const key = row.dataset.series === 'qunxian' ? 'qunxian' : row.dataset.type;
+        row.hidden = !(f === 'all' || key === f);
+      });
+      document.querySelectorAll<HTMLElement>('#past .year-group').forEach((g) => {
+        g.hidden = !g.querySelector('.event-row:not([hidden])');
+      });
+    });
+  });
+</script>

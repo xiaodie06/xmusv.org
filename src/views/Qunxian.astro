@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site, pages, qunxianEvents, formatDate, personName } from '../lib/content';
+import { lp, t, u, zhNumber, type Lang } from '../lib/i18n';
+const { lang } = Astro.props as { lang: Lang };
+const upcoming = qunxianEvents.filter((e) => e.upcoming).sort((a, b) => a.date.localeCompare(b.date));
+const desc = lang === 'en'
+  ? `The Qunxian Forum (群贤会) is the lecture series of ${site.name_en}, sharing knowledge in science, technology, and ideas with alumni and friends.`
+  : `群贤会是${site.name_zh}的系列知识分享与教育讲座。`;
+const n = (x?: number) => (lang === 'en' ? `Lecture ${x}` : `第${zhNumber(x ?? 0)}讲`);
+---
+<Base lang={lang} title={u('qunxian_title', lang)} description={desc}>
+  <PageHero title={u('qunxian_title', lang)} eyebrow={lang === 'en' ? '群贤会' : 'Qunxian Forum'} lead={u('qunxian_lead', lang)} />
+  <section class="section">
+    <div class="wrap cols cols--intro">
+      <div><span class="eyebrow">{u('qunxian_about', lang)}</span><h2>{lang === 'en' ? 'Knowledge shared among alumni' : '校友之间的知识分享'}</h2><hr class="rule" /></div>
+      <div class="prose"><p class="lead">{t(pages.home.qunxian.body, lang)}</p></div>
+    </div>
+  </section>
+  {upcoming.map((ev) => (
+    <section class="section section--alt">
+      <div class="wrap">
+        <article class="feature">
+          <div class="feature__main">
+            <span class="tag">{u('qunxian_next', lang)} · {n(ev.seriesNumber)}</span>
+            <h3><a href={lp(`/events/${ev.slug}/`, lang)} style="text-decoration:none;color:inherit">{t(ev.title, lang)}</a></h3>
+            <p>{t(ev.summary, lang)}</p>
+            <a class="btn" href={lp(`/events/${ev.slug}/`, lang)}>{u('details', lang)}</a>
+          </div>
+          <div class="feature__side">
+            <dl>
+              <div><dt>{u('date', lang)}</dt><dd>{formatDate(ev.date, lang, { weekday: true })}</dd></div>
+              {ev.time && <div><dt>{u('time', lang)}</dt><dd>{ev.time} {t(ev.timezone, lang)}</dd></div>}
+              {ev.location && <div><dt>{u('format', lang)}</dt><dd>{t(ev.location, lang)}</dd></div>}
+              {ev.speakers.length > 0 && <div><dt>{u('speakers', lang)}</dt><dd>{ev.speakers.map((s) => personName(s, lang)).join(lang === 'en' ? ', ' : '、')}</dd></div>}
+              {ev.moderators.length > 0 && <div><dt>{u('moderator', lang)}</dt><dd>{ev.moderators.map((s) => personName(s, lang)).join(', ')}</dd></div>}
+            </dl>
+          </div>
+        </article>
+      </div>
+    </section>
+  ))}
+  <section class="section" id="archive">
+    <div class="wrap">
+      <h2>{u('qunxian_archive', lang)}</h2>
+      <table class="archive">
+        <thead><tr><th scope="col">{lang === 'en' ? 'No.' : '期数'}</th><th scope="col">{lang === 'en' ? 'Topic' : '主题'}</th><th scope="col">{u('date', lang)}</th><th scope="col">{u('speakers', lang)}</th></tr></thead>
+        <tbody>
+          {qunxianEvents.map((ev) => (
+            <tr>
+              <td class="archive__n">{n(ev.seriesNumber)}</td>
+              <td><a href={lp(`/events/${ev.slug}/`, lang)}>{t(ev.title, lang)}</a></td>
+              <td>{formatDate(ev.date, lang)}</td>
+              <td>{ev.speakers.map((s) => personName(s, lang)).join(lang === 'en' ? ', ' : '、')}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</Base>
+<style>
+  .archive { width: 100%; border-collapse: collapse; margin-top: 1.5rem; font-size: .98rem; }
+  .archive th { text-align: left; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); border-bottom: 2px solid var(--navy); padding: .6rem .75rem .6rem 0; }
+  .archive td { border-bottom: 1px solid var(--line); padding: 1rem .75rem 1rem 0; vertical-align: top; }
+  .archive__n { font-family: var(--serif); color: var(--crimson); white-space: nowrap; }
+  @media (max-width: 640px) {
+    .archive thead { display: none; }
+    .archive tr { display: block; border-bottom: 1px solid var(--line); padding: .9rem 0; }
+    .archive td { display: block; border: 0; padding: .1rem 0; }
+  }
+</style>

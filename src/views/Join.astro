@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site, pages, md } from '../lib/content';
+import { lp, t, u, type Lang } from '../lib/i18n';
+const { lang } = Astro.props as { lang: Lang };
+const j = pages.join;
+const email = site.contact?.email;
+const form = site.join?.membership_form_url;
+const vform = site.join?.volunteer_form_url;
+const desc = lang === 'en'
+  ? `Join ${site.name_en}: membership, volunteering, events, and alumni exchange for Xiamen University alumni in the San Francisco Bay Area.`
+  : `加入${site.name_zh}：入会方式、志愿者招募、活动参与与校友交流。`;
+---
+<Base lang={lang} title={u('join_title', lang)} description={desc}>
+  <PageHero title={u('join_title', lang)} lead={u('join_lead', lang)} />
+  <section class="section">
+    <div class="wrap cols cols--2">
+      <div>
+        <span class="eyebrow">{u('who_we_serve', lang)}</span>
+        <h2>{u('who_we_serve', lang)}</h2>
+        <hr class="rule" />
+        <ul class="checks">{j.who_we_serve.map((w: any) => <li>{t(w, lang)}</li>)}</ul>
+      </div>
+      <div>
+        <span class="eyebrow">{u('how_to_join', lang)}</span>
+        <h2>{u('how_to_join', lang)}</h2>
+        <hr class="rule" />
+        <div class="prose" set:html={md(j.how_to_join, lang)} />
+        <div class="btn-row" style="margin-top:1.5rem">
+          {form && <a class="btn" href={form} rel="noopener" target="_blank">{u('membership_form', lang)}</a>}
+          {email && <a class={`btn ${form ? 'btn--ghost' : ''}`} href={`mailto:${email}`}>{u('write_to_us', lang)}</a>}
+          <a class="btn btn--ghost" href={lp('/contact/', lang)}>{u('see_contact', lang)}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section section--alt">
+    <div class="wrap pillars pillars--3">
+      <div class="pillar" id="volunteer">
+        <h3>{u('volunteer_heading', lang)}</h3>
+        <div class="prose" set:html={md(j.volunteer, lang)} />
+        {vform && <p style="margin-top:1rem"><a class="link-arrow" href={vform} rel="noopener" target="_blank">{u('volunteer_form', lang)}</a></p>}
+      </div>
+      <div class="pillar" id="events">
+        <h3>{u('participate_heading', lang)}</h3>
+        <div class="prose" set:html={md(j.participate, lang)} />
+        <p style="margin-top:1rem"><a class="link-arrow" href={lp('/events/', lang)}>{u('nav_events', lang)}</a></p>
+      </div>
+      <div class="pillar" id="exchange">
+        <h3>{u('exchange_heading', lang)}</h3>
+        <div class="prose" set:html={md(j.exchange, lang)} />
+        <p style="margin-top:1rem"><a class="link-arrow" href={lp('/contact/', lang)}>{u('nav_contact', lang)}</a></p>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .checks { list-style: none; padding: 0; margin: 0; }
+  .checks li { position: relative; padding: .7rem 0 .7rem 1.9rem; border-bottom: 1px solid var(--line); }
+  .checks li::before { content: ''; position: absolute; left: 0; top: 1.15rem; width: 10px; height: 10px; background: var(--crimson); transform: rotate(45deg); }
+  .pillar .prose p { color: var(--ink-soft); font-size: .98rem; }
+</style>

@@ -1,0 +1,21 @@
+# =====================================================================
+# 理事会模板 / Board term template
+# 1. 复制本文件并改名为任期，例如 2025-2027.yaml（不要以 _ 开头）
+# 2. 现任理事会设置 current: true；卸任后改为 false，自动进入“历届理事会”。
+#    Set current: true for the serving board; set false when the term ends.
+# 3. 照片放在 public/images/board/<任期>/ 下。
+# 隐私：未经本人书面同意，不得填写手机号、私人邮箱、住址等信息。
+# Privacy: never add phone numbers, personal emails or addresses without consent.
+# =====================================================================
+
+term: "2025–2027"                # 任期 / term
+current: true
+
+members:
+  - name: { en: "Full Name", zh: "中文姓名" }
+    role: president              # president | vice-president | secretary | treasurer | director | other
+    role_label: { en: "", zh: "" } # 可选：自定义职务名称 / optional custom title
+    photo: ""                    # /images/board/2025-2027/name.jpg
+    class_year: ""               # 入学年份 / entry year, e.g. "2005"
+    major: { en: "", zh: "" }    # 专业 / major
+    bio: { en: "", zh: "" }      # 可选简介 / optional short bio

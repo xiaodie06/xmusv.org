@@ -1,0 +1,80 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../lib/content';
+import { lp, basePath, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  title?: string;          // page title (without site name)
+  description: string;
+  altPath?: string;        // English path of the equivalent page, if different from current
+  image?: string;
+  noindex?: boolean;
+  type?: string;
+}
+const { lang, title, description, altPath, image, noindex = false, type = 'website' } = Astro.props;
+const siteName = lang === 'en' ? site.name_en : site.name_zh;
+const fullTitle = title ? `${title} | ${siteName}` : `${siteName} | ${lang === 'en' ? site.name_zh : site.name_en}`;
+const enPath = altPath ?? basePath(Astro.url.pathname);
+const canonical = new URL(lp(enPath, lang), site.url).href;
+const enUrl = new URL(lp(enPath, 'en'), site.url).href;
+const zhUrl = new URL(lp(enPath, 'zh'), site.url).href;
+const ogImage = new URL(image || '/og-image.png', site.url).href;
+const htmlLang = lang === 'en' ? 'en' : 'zh-CN';
+
+const orgLd = {
+  '@context': 'https://schema.org',
+  '@type': 'NGO',
+  name: site.name_en,
+  legalName: site.legal_name,
+  alternateName: site.name_zh,
+  url: site.url,
+  logo: new URL('/apple-touch-icon.png', site.url).href,
+  areaServed: site.region.en,
+  nonprofitStatus: 'Nonprofit',
+  ...(site.contact?.email ? { email: site.contact.email } : {}),
+  ...((site.social || []).filter((s: any) => s.url).length ? { sameAs: site.social.filter((s: any) => s.url).map((s: any) => s.url) } : {}),
+};
+---
+<!doctype html>
+<html lang={htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="zh-CN" href={zhUrl} />
+    <link rel="alternate" hreflang="x-default" href={enUrl} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#123b60" />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={site.name_en} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'zh_CN'} />
+    <meta property="og:locale:alternate" content={lang === 'en' ? 'zh_CN' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(orgLd)} />
+    <slot name="head" />
+  </head>
+  <body>
+    <Header lang={lang} altPath={altPath} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>

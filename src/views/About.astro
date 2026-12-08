@@ -1,0 +1,115 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site, pages, md } from '../lib/content';
+import { t, u, has, type Lang } from '../lib/i18n';
+const { lang } = Astro.props as { lang: Lang };
+const a = pages.about;
+const ns = site.nonprofit || {};
+const history = (a.history || []).filter((h: any) => h?.year && has(h.text));
+const desc = lang === 'en'
+  ? `About ${site.name_en}: a U.S. registered nonprofit organization connecting Xiamen University alumni in the San Francisco Bay Area. Mission, activities, and nonprofit status.`
+  : `关于${site.name_zh}：联结旧金山湾区厦门大学校友的美国注册非营利组织。使命、主要职能与组织信息。`;
+---
+<Base lang={lang} title={u('about_title', lang)} description={desc}>
+  <PageHero title={u('about_title', lang)} lead={u('about_lead', lang)} eyebrow={lang === 'en' ? site.name_zh : site.name_en} />
+
+  <section class="section">
+    <div class="wrap cols cols--side">
+      <div>
+        <span class="eyebrow">{u('overview', lang)}</span>
+        <h2>{lang === 'en' ? site.name_en : site.name_zh}</h2>
+        <hr class="rule" />
+        <div class="prose lead" set:html={md(a.overview, lang)} />
+        {site.images?.campus && (
+          <figure class="figure" style="margin-top:2rem">
+            <img src={site.images.campus} alt={t(site.images.campus_caption, lang) || u('university', lang)} loading="lazy" />
+            {t(site.images.campus_caption, lang) && <figcaption>{t(site.images.campus_caption, lang)}</figcaption>}
+          </figure>
+        )}
+      </div>
+      <aside>
+        <div class="aside-box" id="nonprofit">
+          <h3 style="font-size:1.15rem">{u('nonprofit_status', lang)}</h3>
+          <p style="font-size:.98rem">{t(ns.statement, lang)}</p>
+          <table class="facts">
+            <tbody>
+              <tr><th scope="row">{u('legal_name', lang)}</th><td>{site.legal_name}</td></tr>
+              <tr><th scope="row">{u('chinese_name', lang)}</th><td lang="zh-CN">{site.name_zh}</td></tr>
+              {ns.state_of_incorporation && <tr><th scope="row">{u('state_of_incorporation', lang)}</th><td>{ns.state_of_incorporation}</td></tr>}
+              {ns.tax_exempt_status && <tr><th scope="row">{u('tax_status', lang)}</th><td>{ns.tax_exempt_status}</td></tr>}
+              {ns.ein && <tr><th scope="row">{u('ein', lang)}</th><td>{ns.ein}</td></tr>}
+              <tr><th scope="row">{u('service_area', lang)}</th><td>{site.region[lang]}</td></tr>
+              <tr><th scope="row">{u('official_website', lang)}</th><td><a href={site.url}>{site.domain}</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="mission">
+    <div class="wrap narrow">
+      <span class="eyebrow">{u('mission_statement', lang)}</span>
+      <h2>{t(site.slogan, lang)}</h2>
+      <div class="statement" set:html={md(a.mission, lang)} />
+      {lang === 'zh' && (
+        <details class="mission-en"><summary>English</summary><div class="prose" lang="en" set:html={md(a.mission, 'en')} /></details>
+      )}
+    </div>
+  </section>
+
+  <section class="section" id="what-we-do">
+    <div class="wrap">
+      <span class="eyebrow">{u('functions', lang)}</span>
+      <h2>{lang === 'en' ? 'How We Serve Our Community' : '我们的工作'}</h2>
+      <div class="pillars pillars--3" style="margin-top:2.25rem">
+        {a.functions.map((f: any) => (
+          <div class="pillar"><h3>{t(f.title, lang)}</h3><p>{t(f.text, lang)}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {history.length > 0 && (
+    <section class="section section--warm" id="history">
+      <div class="wrap narrow">
+        <span class="eyebrow">{u('history', lang)}</span>
+        <h2>{u('history', lang)}</h2>
+        <ol class="timeline" style="margin-top:2rem">
+          {history.map((h: any) => <li><strong>{h.year}</strong><span>{t(h.text, lang)}</span></li>)}
+        </ol>
+      </div>
+    </section>
+  )}
+
+  <section class={`section ${history.length ? '' : 'section--warm'}`} id="xiamen-university">
+    <div class="wrap cols cols--2">
+      <div>
+        <span class="eyebrow">{u('university', lang)}</span>
+        <h2>{lang === 'en' ? 'Our Alma Mater' : '我们的母校'}</h2>
+        <hr class="rule" />
+        <div class="prose" set:html={md(a.university, lang)} />
+        {has(a.network) && (<><h3 style="margin-top:2rem">{u('network', lang)}</h3><div class="prose" set:html={md(a.network, lang)} /></>)}
+      </div>
+      {site.images?.bay_area ? (
+        <figure class="figure">
+          <img src={site.images.bay_area} alt={t(site.images.bay_area_caption, lang) || site.region[lang]} loading="lazy" />
+          {t(site.images.bay_area_caption, lang) && <figcaption>{t(site.images.bay_area_caption, lang)}</figcaption>}
+        </figure>
+      ) : (
+        <blockquote class="motto">
+          <p lang="zh-CN">自强不息<br />止于至善</p>
+          <footer>{lang === 'en' ? 'Motto of Xiamen University' : '厦门大学校训'}</footer>
+        </blockquote>
+      )}
+    </div>
+  </section>
+</Base>
+<style>
+  .mission-en { margin-top: 1.5rem; font-size: .95rem; color: var(--ink-soft); }
+  .mission-en summary { cursor: pointer; color: var(--navy); font-weight: 600; }
+  .motto { margin: 0; align-self: center; text-align: center; padding: 3rem 2rem; border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold); }
+  .motto p { font-family: var(--serif); font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: .3em; color: var(--crimson); line-height: 1.6; margin: 0 0 1rem; }
+  .motto footer { font-size: .85rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+</style>

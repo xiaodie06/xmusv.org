@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site, formatDate, md, personName, type EventItem } from '../lib/content';
+import { lp, t, u, has, zhNumber, type Lang } from '../lib/i18n';
+const { lang, ev } = Astro.props as { lang: Lang; ev: EventItem };
+const title = t(ev.title, lang);
+const isQ = ev.series === 'qunxian';
+const eyebrow = isQ
+  ? (lang === 'en' ? `Qunxian Forum · Lecture ${ev.seriesNumber}` : `群贤会 · 第${zhNumber(ev.seriesNumber ?? 0)}讲`)
+  : u(`type_${ev.type}`, lang);
+const pageTitle = isQ ? (lang === 'en' ? `Qunxian Forum Lecture ${ev.seriesNumber}: ${title}` : `群贤会第${zhNumber(ev.seriesNumber ?? 0)}讲：${title}`) : title;
+const when = formatDate(ev.date, lang, { weekday: true }) + (ev.endDate ? ` – ${formatDate(ev.endDate, lang, { weekday: true })}` : '');
+const desc = `${t(ev.summary, lang) || pageTitle} ${when}${ev.time ? ', ' + ev.time + ' ' + t(ev.timezone, lang) : ''}. ${lang === 'en' ? site.name_en : site.name_zh}`.trim();
+const reg = ev.registration || {};
+const eventLd = {
+  '@context': 'https://schema.org', '@type': 'Event', name: pageTitle, startDate: ev.date,
+  ...(ev.endDate ? { endDate: ev.endDate } : {}),
+  eventAttendanceMode: ev.format === 'online' ? 'https://schema.org/OnlineEventAttendanceMode' : ev.format === 'hybrid' ? 'https://schema.org/MixedEventAttendanceMode' : 'https://schema.org/OfflineEventAttendanceMode',
+  location: ev.format === 'online' ? { '@type': 'VirtualLocation', url: reg.url || new URL(lp(`/events/${ev.slug}/`, lang), site.url).href } : { '@type': 'Place', name: t(ev.location, lang) },
+  organizer: { '@type': 'Organization', name: site.name_en, url: site.url },
+  description: t(ev.summary, lang),
+  ...(ev.poster ? { image: new URL(ev.poster, site.url).href } : {}),
+};
+---
+<Base lang={lang} title={pageTitle} description={desc} altPath={`/events/${ev.slug}/`} image={ev.poster || undefined} type="article">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(eventLd)} />
+  <PageHero title={title} eyebrow={eyebrow} lead={t(ev.summary, lang)} crumb={{ href: lp(isQ ? '/qunxian-forum/' : '/events/', lang), label: isQ ? u('qunxian_title', lang) : u('back_to_events', lang) }} />
+  <section class="section">
+    <div class="wrap cols cols--side">
+      <div>
+        <h2>{u('about_event', lang)}</h2>
+        <hr class="rule" />
+        <div class="prose" set:html={md(ev.description, lang)} />
+
+        {ev.speakers.length > 0 && (
+          <div style="margin-top:2.5rem">
+            <h3>{u('speakers', lang)}</h3>
+            {ev.speakers.map((s) => (
+              <div class="speaker">
+                {s.photo && <img src={s.photo} alt={personName(s, lang)} loading="lazy" width="72" height="72" />}
+                <div>
+                  <h4>{personName(s, lang)}</h4>
+                  {has(s.title) && <p><strong>{t(s.title, lang)}</strong></p>}
+                  {has(s.bio) && <p>{t(s.bio, lang)}</p>}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+        {ev.moderators.length > 0 && (
+          <div style="margin-top:2rem">
+            <h3>{u('moderator', lang)}</h3>
+            {ev.moderators.map((s) => <div class="speaker"><div><h4>{personName(s, lang)}</h4>{has(s.bio) && <p>{t(s.bio, lang)}</p>}</div></div>)}
+          </div>
+        )}
+        {ev.photos.length > 0 && (
+          <div style="margin-top:3rem">
+            <h3>{u('photos', lang)}</h3>
+            <div class="gallery">
+              {ev.photos.map((p) => (
+                <figure class="figure"><a href={p.src}><img src={p.src} alt={t(p.caption, lang) || title} loading="lazy" /></a>{has(p.caption) && <figcaption>{t(p.caption, lang)}</figcaption>}</figure>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+      <aside>
+        <div class="aside-box">
+          <dl class="dl">
+            <div><dt>{u('date', lang)}</dt><dd>{when}</dd></div>
+            {ev.time && <div><dt>{u('time', lang)}</dt><dd>{ev.time} {t(ev.timezone, lang)}</dd></div>}
+            <div><dt>{u('format', lang)}</dt><dd>{u(`format_${ev.format}`, lang)}</dd></div>
+            {has(ev.location) && <div><dt>{u('location', lang)}</dt><dd>{t(ev.location, lang)}</dd></div>}
+            {ev.speakers.length > 0 && <div><dt>{u('speakers', lang)}</dt><dd>{ev.speakers.map((s) => personName(s, lang)).join(lang === 'en' ? ', ' : '、')}</dd></div>}
+            {ev.moderators.length > 0 && <div><dt>{u('moderator', lang)}</dt><dd>{ev.moderators.map((s) => personName(s, lang)).join(', ')}</dd></div>}
+          </dl>
+          {ev.upcoming && (reg.url ? (
+            <a class="btn" href={reg.url} rel="noopener" target="_blank">{u('register', lang)}{reg.platform ? ` · ${reg.platform}` : ''}</a>
+          ) : (
+            <p class="muted" style="margin:1.25rem 0 0;font-size:.95rem">{u('registration_pending', lang)}</p>
+          ))}
+        </div>
+        {ev.poster && (
+          <figure class="poster figure" style="margin-top:1.5rem">
+            <a href={ev.poster}><img src={ev.poster} alt={`${u('poster', lang)}: ${title}`} loading="lazy" /></a>
+          </figure>
+        )}
+      </aside>
+    </div>
+  </section>
+</Base>

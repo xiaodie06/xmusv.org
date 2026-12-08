@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { u } from '../lib/i18n';
+---
+<Base lang="en" title="Page not found / 页面未找到" description="Page not found." noindex altPath="/">
+  <section class="section">
+    <div class="wrap narrow">
+      <span class="eyebrow">404</span>
+      <h1>{u('not_found_title', 'en')}</h1>
+      <p class="lead">{u('not_found_text', 'en')}</p>
+      <p><a class="btn" href="/">{u('go_home', 'en')}</a></p>
+      <hr class="rule" style="margin:3rem 0 2rem" />
+      <h2 lang="zh-CN">{u('not_found_title', 'zh')}</h2>
+      <p class="lead" lang="zh-CN">{u('not_found_text', 'zh')}</p>
+      <p><a class="btn btn--ghost" href="/zh/" lang="zh-CN">{u('go_home', 'zh')}</a></p>
+    </div>
+  </section>
+</Base>

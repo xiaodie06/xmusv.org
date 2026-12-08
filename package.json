@@ -1,0 +1,23 @@
+{
+  "name": "xmusv-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Official website of Xiamen University Alumni Association of Silicon Valley (xmusv.org)",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/check-site.mjs",
+    "preview": "astro preview",
+    "check": "node scripts/check-site.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.7",
+    "@fontsource/source-serif-4": "5.3.2",
+    "astro": "5.18.2",
+    "js-yaml": "5.5.1",
+    "marked": "18.4.1"
+  }
+}

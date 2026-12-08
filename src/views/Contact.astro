@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../lib/content';
+import { t, u, has, type Lang } from '../lib/i18n';
+const { lang } = Astro.props as { lang: Lang };
+const c = site.contact || {};
+const social = site.social || [];
+const ns = site.nonprofit || {};
+const desc = lang === 'en'
+  ? `Contact ${site.name_en} (${site.name_zh}), a nonprofit organization serving Xiamen University alumni in the San Francisco Bay Area, California, USA.`
+  : `联系${site.name_zh}——服务美国加州旧金山湾区厦门大学校友的非营利组织。`;
+---
+<Base lang={lang} title={u('contact_title', lang)} description={desc}>
+  <PageHero title={u('contact_title', lang)} lead={u('contact_lead', lang)} />
+  <section class="section">
+    <div class="wrap cols cols--2">
+      <div class="contact-card">
+        <span class="eyebrow">{u('get_in_touch', lang)}</span>
+        {c.email && (
+          <>
+            <h2 style="font-size:1.2rem;margin-bottom:.3rem">{u('email', lang)}</h2>
+            <p class="contact-email"><a href={`mailto:${c.email}`}>{c.email}</a></p>
+          </>
+        )}
+        {has(c.mailing_address) && (
+          <><h2 style="font-size:1.2rem;margin:1.5rem 0 .3rem">{u('mailing_address', lang)}</h2><p style="white-space:pre-line">{t(c.mailing_address, lang)}</p></>
+        )}
+        {social.length > 0 && (
+          <>
+            <h2 style="font-size:1.2rem;margin:1.5rem 0 .5rem">{u('social', lang)}</h2>
+            <ul class="plain">{social.map((s: any) => <li>{s.url ? <a href={s.url} rel="noopener" target="_blank">{t(s.label, lang)}</a> : t(s.label, lang)}</li>)}</ul>
+          </>
+        )}
+        <h2 style="font-size:1.2rem;margin:1.5rem 0 .3rem">{u('service_area', lang)}</h2>
+        <p>{site.region[lang]}</p>
+      </div>
+      <div class="contact-card">
+        <span class="eyebrow">{u('organization', lang)}</span>
+        <table class="facts">
+          <tbody>
+            <tr><th scope="row">{u('legal_name', lang)}</th><td>{site.legal_name}</td></tr>
+            <tr><th scope="row">{u('chinese_name', lang)}</th><td lang="zh-CN">{site.name_zh}</td></tr>
+            <tr><th scope="row">{u('nonprofit_status', lang)}</th><td>{t(ns.statement, lang)}</td></tr>
+            {ns.tax_exempt_status && <tr><th scope="row">{u('tax_status', lang)}</th><td>{ns.tax_exempt_status}</td></tr>}
+            <tr><th scope="row">{u('official_website', lang)}</th><td><a href={site.url}>{site.domain}</a></td></tr>
+            <tr><th scope="row">{u('service_area', lang)}</th><td>{site.region[lang]}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>.plain { list-style: none; padding: 0; margin: 0; display: grid; gap: .4rem; }</style>

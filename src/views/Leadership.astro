@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site, currentBoard, pastBoards, personName, type BoardMember } from '../lib/content';
+import { t, u, has, type Lang } from '../lib/i18n';
+const { lang } = Astro.props as { lang: Lang };
+const role = (m: BoardMember) => (has(m.role_label) ? t(m.role_label, lang) : u(`role_${m.role}`, lang));
+const initial = (m: BoardMember) => (t(m.name, 'zh') || t(m.name, 'en')).trim().charAt(0);
+const desc = lang === 'en' ? `Board of directors of ${site.name_en}.` : `${site.name_zh}理事会成员。`;
+---
+<Base lang={lang} title={u('leadership_title', lang)} description={desc}>
+  <PageHero title={u('leadership_title', lang)} lead={u('leadership_lead', lang)} />
+  {currentBoard && (
+    <section class="section">
+      <div class="wrap">
+        <span class="eyebrow">{u('term', lang)} {currentBoard.term}</span>
+        <h2>{u('current_board', lang)}</h2>
+        <div class="people" style="margin-top:2rem">
+          {currentBoard.members.map((m) => (
+            <article class="person">
+              {m.photo ? <img class="person__photo" src={m.photo} alt={personName(m, lang)} loading="lazy" width="400" height="500" /> : <div class="person__mono" aria-hidden="true">{initial(m)}</div>}
+              <h3>{personName(m, lang)}</h3>
+              <p class="person__role">{role(m)}</p>
+              {(m.class_year || has(m.major)) && <p>{[has(m.major) ? t(m.major, lang) : '', m.class_year ? `${u('class_of', lang)} ${m.class_year}` : ''].filter(Boolean).join(' · ')}</p>}
+              {has(m.bio) && <p>{t(m.bio, lang)}</p>}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+  {pastBoards.length > 0 && (
+    <section class="section section--alt" id="past-boards">
+      <div class="wrap">
+        <h2>{u('past_boards', lang)}</h2>
+        {pastBoards.map((b) => (
+          <details class="term">
+            <summary>{u('term', lang)} {b.term}</summary>
+            <table class="facts"><tbody>
+              {b.members.map((m) => <tr><th scope="row">{role(m)}</th><td>{personName(m, lang)}</td></tr>)}
+            </tbody></table>
+          </details>
+        ))}
+      </div>
+    </section>
+  )}
+</Base>
+<style>
+  .term { border-top: 1px solid var(--line); padding: 1rem 0; }
+  .term summary { cursor: pointer; font-family: var(--serif); font-size: 1.2rem; color: var(--navy); }
+  .term table { margin-top: 1rem; }
+</style>

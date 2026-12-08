@@ -1,0 +1,9 @@
+---
+import View from '../../../views/EventDetail.astro';
+import { events } from '../../../lib/content';
+export function getStaticPaths() {
+  return events.map((ev) => ({ params: { slug: ev.slug }, props: { ev } }));
+}
+const { ev } = Astro.props;
+---
+<View lang="zh" ev={ev} />
